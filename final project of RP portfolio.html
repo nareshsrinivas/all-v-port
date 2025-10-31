@@ -1,0 +1,666 @@
+final project of RP portfolio 
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Enhanced Landing Page -->
+    <header id="home" class="landing-page">
+        <div class="overlay"></div>
+        <div class="logo-container">
+            <img src="https://i.ibb.co/w635V5n/a-sophisticated-and-elegant-vector-emblem-logo-des-Pth42o-Br-RGa-Lq1-Wn-PQq-UDA-7-RCcy-CQy-Qke4a1n0.jpg" alt="Logo" class="logo-image">
+        </div>
+        <div class="content">
+          <h1 class="animated-title typecasting"><i>Rangmilap Photography</i></h1>
+            <h2 class="animated-subtitle typecasting"><i>Capture your Love,Create beautiful memories</i></h2>
+        </div>
+    </header>
+
+    <!-- Self Introduction Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+                <div class="bio">
+                    <p>Hello! I'm a passionate photographer specializing in landscape and portrait photography. I believe in the power of images to tell stories and evoke emotions. Let's create something beautiful together!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="photo-grid">
+                <img src="https://i.ibb.co/ctZ8JhL/WIN-20240118-13-19-42-Pro.jpg" alt="Photo 1" class="photo-item">
+                <img src="photo2.jpg" alt="Photo 2" class="photo-item">
+                <img src="photo3.jpg" alt="Photo 3" class="photo-item">
+                <img src="photo4.jpg" alt="Photo 4" class="photo-item">
+                <img src="photo5.jpg" alt="Photo 5" class="photo-item">
+                <img src="photo6.jpg" alt="Photo 6" class="photo-item">
+                <img src="photo6.jpg" alt="Photo 7" class="photo-item">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Services</h2>
+            <div class="service-list">
+                <div class="service-item">
+                    <h3>Portrait Sessions</h3>
+                    <p>Capture your best self in stunning portraits.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Wedding Photography</h3>
+                    <p>Preserve your special day with beautiful images.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Landscape Photography</h3>
+                    <p>Bring nature's beauty to your walls.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Event Coverage</h3>
+                    <p>Comprehensive photography for all your special events.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Product Photography</h3>
+                    <p>Showcase your products in the best light.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Aerial Photography</h3>
+                    <p>Capture stunning aerial shots with drone photography.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section id="social-media" class="social-media">
+        <div class="container">
+            <h2 class="section-title">Follow Me</h2>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 N.Naresh Srinivas. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="fullscreen-overlay" class="fullscreen-overlay">
+        <img id="fullscreen-image" src="" alt="Fullscreen Image">
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html> 
+
+css code 
+
+/* General Styles */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f2f2f2;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 60px 0 40px;
+    font-size: 2.5em;
+    color: #222;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: #ffd700;
+    margin: 10px auto;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: 
+    color: white;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #ffd700;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Enhanced Landing Page */
+.landing-page {
+    height: 100vh;
+    background: url('https://i.ibb.co/cvsfXcR/WIN-20240118-13-19-56-Pro.jpg') no-repeat center center/cover;
+    position: relative;
+    text-align: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.landing-page .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 2s ease-out;
+}
+
+.landing-page .content {
+    position: relative;
+    z-index: 1;
+}
+
+.animated-title, .animated-subtitle {
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInDown 1s forwards 0.5s;
+}
+
+.animated-title {
+    font-size: 3.5em;
+    color: #faedcd; /* Green */
+}
+
+.animated-subtitle {
+    font-size: 1.5em;
+    color: #ccd5ae; /* Amber */
+}
+
+.typewriter {
+    overflow: hidden;
+    border-right: .15em solid #FF5722; /* Deep Orange */
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .15em;
+    animation: 
+        typing 3.5s steps(40, end),
+        blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #FF5722; }
+}
+
+/* Logo Container */
+.logo-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 2;
+}
+
+.logo-image {
+  
+    width: 200px;
+    height: auto;
+}
+
+/* About Section */
+.about {
+    background-color: #ffffff;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.about::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-color: #f2f2f2;
+    transform: skewY(-3deg);
+}
+
+.about .about-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.about .profile-pic {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.5s ease;
+}
+
+.about .profile-pic:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.about .bio {
+    max-width: 60%;
+}
+
+.about .bio p {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+/* Gallery Section */
+.gallery {
+    background-color: #f2f2f2;
+    padding: 80px 0;
+    position: relative;
+}
+
+.gallery::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-color: #ffffff;
+    transform: skewY(3deg);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.photo-item {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.photo-item:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Fullscreen Overlay */
+.fullscreen-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.fullscreen-overlay img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* Services Section */
+.services {
+    background-color: #ffffff;
+    padding: 80px 0;
+    position: relative;
+}
+
+.services::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-color: #f2f2f2;
+    transform: skewY(-3deg);
+}
+
+.service-list {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.service-item {
+    width: 22%;
+    text-align: center;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.5s ease;
+    margin-bottom: 30px;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.service-item h3 {
+    margin-bottom: 15px;
+    color: #222;
+}
+
+/* Social Media Section */
+.social-media {
+    background-color: #f2f2f2;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.social-icon {
+    font-size: 2em;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    color: #ffd700;
+    transform: scale(1.2);
+}
+
+/* Contact Section */
+.contact {
+    background-color: #ffffff;
+    padding: 80px 0;
+    position: relative;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-color: #f2f2f2;
+    transform: skewY(3deg);
+}
+
+.contact form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #f9f9f9;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.contact .form-group {
+    margin-bottom: 20px;
+}
+
+.contact label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.contact textarea {
+    height: 150px;
+}
+
+.contact .btn {
+    background-color: #ffd700;
+    color: #333;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact .btn:hover {
+    background-color: #333;
+    color: #ffd700;
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        margin-top: 20px;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+    }
+
+    .about .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about .profile-pic {
+        margin-bottom: 20px;
+    }
+
+    .about .bio {
+        max-width: 100%;
+    }
+
+    .service-item {
+        width: 45%;
+    }
+
+    .logo-container {
+        top: 10px;
+        left: 10px;
+    }
+
+    .logo-image {
+        width: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .animated-title {
+        font-size: 2.5em;
+    }
+
+    .animated-subtitle {
+        font-size: 1.2em;
+    }
+
+    .service-item {
+        width: 100%;
+    }
+
+    .logo-image {
+        width: 60px;
+    }
+}
+
+
+js code 
+
+document.addEventListener('DOMContentLoaded', function() {
+    const photoItems = document.querySelectorAll('.photo-item');
+    const fullscreenOverlay = document.getElementById('fullscreen-overlay');
+    const fullscreenImage = document.getElementById('fullscreen-image');
+
+    photoItems.forEach(item => {
+        item.addEventListener('dblclick', function() {
+            fullscreenImage.src = this.src;
+            fullscreenOverlay.style.display = 'flex';
+        });
+    });
+
+    fullscreenOverlay.addEventListener('click', function() {
+        this.style.display = 'none';
+    });
+});

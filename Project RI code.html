@@ -1,0 +1,679 @@
+Project RI code 
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Interiors | Premium Design Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Rangmilap Interiors</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Elevate Your Space</h1>
+                <p>Crafting luxurious interiors that reflect your unique style and elevate your everyday living.</p>
+                <a href="#portfolio" class="btn">Explore Our Work</a>
+            </div>
+        </section>
+
+        <section id="portfolio" class="portfolio container">
+            <h2 class="section-title">Our Portfolio</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://source.unsplash.com/random/600x400/?luxury-living-room" alt="Luxury Living Room">
+                    <div class="portfolio-item-content">
+                        <h3>Opulent Living Room</h3>
+                        <p>A harmonious blend of comfort and sophistication for the modern home.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://source.unsplash.com/random/600x400/?modern-kitchen" alt="Modern Kitchen">
+                    <div class="portfolio-item-content">
+                        <h3>Sleek Modern Kitchen</h3>
+                        <p>Where style meets functionality in the heart of your home.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://source.unsplash.com/random/600x400/?luxury-bedroom" alt="Luxury Bedroom">
+                    <div class="portfolio-item-content">
+                        <h3>Serene Master Suite</h3>
+                        <p>A tranquil retreat designed for ultimate relaxation and rejuvenation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container about-content">
+                <div class="about-text">
+                    <h2>About Luxe Interiors</h2>
+                    <p>At Luxe Interiors, we believe that your living space should be a reflection of your unique style and personality. Our team of passionate designers combines creativity with functionality to transform ordinary spaces into extraordinary havens.</p>
+                    <p>With over a decade of experience in luxury interior design, we've honed our skills to deliver bespoke solutions that exceed our clients' expectations. From concept to completion, we're committed to bringing your vision to life.</p>
+                    <a href="#contact" class="btn">Get in Touch</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://source.unsplash.com/random/600x400/?interior-designer" alt="Interior Designer at Work">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fas fa-home"></i>
+                    <h3>Residential Design</h3>
+                    <p>Transform your home into a personalized sanctuary that reflects your lifestyle and tastes.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-building"></i>
+                    <h3>Commercial Spaces</h3>
+                    <p>Create inspiring work environments that boost productivity and impress clients.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Custom Furniture</h3>
+                    <p>Bespoke furniture pieces tailored to your specific needs and design preferences.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Project Management</h3>
+                    <p>End-to-end oversight ensuring your project is completed on time and within budget.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact container">
+            <h2 class="section-title">Contact Us</h2>
+            <form class="contact-form">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Luxe Interiors</div>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+css code 
+
+:root {
+    --primary-color: #f4f1ec;
+    --secondary-color: #2c2c2c;
+    --accent-color: #c0a080;
+    --text-color: #4a4a4a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--primary-color);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+header {
+    background-color: rgba(244, 241, 236, 0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+header.scrolled {
+    background-color: rgba(244, 241, 236, 0.98);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 400;
+    transition: color 0.3s ease;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://source.unsplash.com/random/1600x900/?luxury-interior');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    animation: fadeIn 1s ease forwards;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    animation: slideInUp 0.8s ease forwards;
+}
+
+.hero-content p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    font-weight: 300;
+    animation: slideInUp 0.8s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 60px;
+    color: var(--secondary-color);
+}
+
+.portfolio {
+    padding: 120px 0;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover {
+    transform: scale(1.05);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-item-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(44, 44, 44, 0.9);
+    color: var(--primary-color);
+    padding: 30px;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover .portfolio-item-content {
+    transform: translateY(0);
+}
+
+.portfolio-item-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.about {
+    padding: 120px 0;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+.services {
+    padding: 120px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.service-item {
+    text-align: center;
+    padding: 40px;
+    background-color: #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-radius: 2px;
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+}
+
+.service-item i {
+    font-size: 48px;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.service-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.service-item p {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.contact {
+    padding: 120px 0;
+    background-color: var(--primary-color);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeIn 1s ease forwards;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid var(--accent-color);
+    border-radius: 2px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+}
+
+.contact-form textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+footer {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 40px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icon {
+    color: var(--primary-color);
+    font-size: 20px;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .about-content {
+        flex-direction: column;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+
+    .portfolio-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+
+
+
+js code 
+
+// GSAP animations
+gsap.registerPlugin(ScrollTrigger);
+
+// Navbar background change on scroll
+window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// Hero section animations
+gsap.from('.hero-content h1', {
+    duration: 1,
+    y: 50,
+    opacity: 0,
+    ease: 'power3.out'
+});
+
+gsap.from('.hero-content p', {
+    duration: 1,
+    y: 50,
+    opacity: 0,
+    ease: 'power3.out',
+    delay: 0.3
+});
+
+gsap.from('.hero-content .btn', {
+    duration: 1,
+    y: 50,
+    opacity: 0,
+    ease: 'power3.out',
+    delay: 0.6
+});
+
+// Portfolio section animations
+gsap.from('.portfolio-item', {
+    scrollTrigger: {
+        trigger: '.portfolio',
+        start: 'top 80%'
+    },
+    duration: 1,
+    y: 50,
+    opacity: 0,
+    stagger: 0.2,
+    ease: 'power3.out'
+});
+
+// About section animations
+gsap.from('.about-text', {
+    scrollTrigger: {
+        trigger: '.about',
+        start: 'top 80%'
+    },
+    duration: 1,
+    x: -50,
+    opacity: 0,
+    ease: 'power3.out'
+});
+
+gsap.from('.about-image', {
+    scrollTrigger: {
+        trigger: '.about',
+        start: 'top 80%'
+    },
+    duration: 1,
+    x: 50,
+    opacity: 0,
+    ease: 'power3.out'
+});
+
+// Services section animations
+gsap.from('.service-item', {
+    scrollTrigger: {
+        trigger: '.services',
+        start: 'top 80%'
+    },
+    duration: 1,
+    y: 50,
+    opacity: 0,
+    stagger: 0.2,
+    ease: 'power3.out'
+});
+
+// Contact form animations
+gsap.from('.contact-form', {
+    scrollTrigger: {
+        trigger: '.contact',
+        start: 'top 80%'
+    },
+    duration: 1,
+    y: 50,
+   
+opacity: 0,
+    ease: 'power3.out'
+});
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+
+// Form submission (you can replace this with your own backend logic)
+const form = document.querySelector('.contact-form');
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you for your message. We will get back to you soon!');
+    form.reset();
+});
+
+// Add luxurious hover effect to portfolio items
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+portfolioItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+        gsap.to(item, { scale: 1.05, duration: 0.3, ease: 'power2.out' });
+    });
+    item.addEventListener('mouseleave', () => {
+        gsap.to(item, { scale: 1, duration: 0.3, ease: 'power2.out' });
+    });
+});
+
+// Add parallax effect to the hero section
+gsap.to('.hero', {
+    backgroundPosition: '50% 100%',
+    ease: 'none',
+    scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+    }
+});
+

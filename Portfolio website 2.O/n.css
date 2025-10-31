@@ -1,0 +1,223 @@
+/* General Styles */
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  color: #fff;
+  background-color: #121212;
+  transition: background-color 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #1e1e1e;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+}
+
+nav ul li a::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #00bfa5;
+  transition: width .3s;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+.landing-page {
+  height: 100vh;
+  background: url('hero-image.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text h1 {
+  font-size: 4em;
+  margin: 0;
+  animation: fadeInUp 1s forwards;
+}
+
+.hero-text p {
+  font-size: 1.5em;
+  margin: 0;
+  animation: fadeInUp 1.5s forwards;
+}
+
+@keyframes fadeInUp {
+  0% {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+  100% {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+section {
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+section h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  animation: slideIn 1s forwards;
+}
+
+@keyframes slideIn {
+  0% {
+      opacity: 0;
+      transform: translateX(-100%);
+  }
+  100% {
+      opacity: 1;
+      transform: translateX(0);
+  }
+}
+
+.about-me, .certifications, .portfolio, .hobbies, .blog, .contact {
+  background-color: #1e1e1e;
+  margin: 40px 0;
+  padding: 60px 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.certifications-grid, .portfolio-grid, .hobbies-content, .blog-posts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.cert-item, .portfolio-item, .hobby-item, .post-item {
+  background: #282828;
+  border-radius: 8px;
+  padding: 20px;
+  width: calc(33% - 20px);
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cert-item:hover, .portfolio-item:hover, .hobby-item:hover, .post-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-item img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact form label {
+  text-align: left;
+}
+
+.contact form input,
+.contact form textarea {
+  padding: 10px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background: #1e1e1e;
+  color: #fff;
+}
+
+.contact form button {
+  padding: 10px 20px;
+  border: none;
+  background: #00bfa5;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.contact-info {
+  margin-top: 20px;
+}
+
+.contact-info a {
+  color: #00bfa5;
+  text-decoration: none;
+}
+
+.social-media {
+  margin: 20px 0;
+}
+
+.social-media a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.social-media a:hover {
+  color: #00bfa5;
+  transform: scale(1.2);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .certifications-grid, .portfolio-grid, .hobbies-content, .blog-posts {
+      flex-direction: column;
+  }
+
+  .portfolio-item, .cert-item, .hobby-item, .post-item {
+      width: 100%;
+  }
+}

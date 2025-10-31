@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naresh's Portfolio</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            color: #fff;
+            background-color: #121212;
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        #content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 100px 20px;
+            perspective: 1000px;
+        }
+        h1, h2 {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(204, 214, 246, 0.7);
+        }
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #8892b0;
+        }
+        #typed-text {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            min-height: 3em;
+            color: #64ffda;
+            text-shadow: 0 0 5px rgba(100, 255, 218, 0.5);
+        }
+        .social-links {
+            margin-top: 40px;
+            perspective: 1000px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 20px;
+            font-size: 40px;
+            color: #ccd6f6;
+            text-decoration: none;
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+        .social-links a:hover {
+            color: #64ffda;
+            transform: translateZ(50px) rotateY(15deg) scale(1.2);
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.8);
+        }
+        #color-picker {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+        section {
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+        section h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            color: #64ffda;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+        .certifications, .portfolio, .hobbies, .blog, .contact {
+            background-color:#121212;
+            margin: 60px 0;
+            padding: 80px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .certifications:hover, .portfolio:hover, .hobbies:hover, .blog:hover, .contact:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(100, 255, 218, 0.2);
+        }
+        .certifications-grid, .portfolio-grid, .hobbies-content, .blog-posts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .cert-item, .portfolio-item, .hobby-item, .post-item {
+            background: "";
+            border-radius: 15px;
+            padding: 30px;
+            width: calc(33% - 30px);
+            text-align: left;
+            transition: all 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .cert-item:hover, .portfolio-item:hover, .hobby-item:hover, .post-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(100, 255, 218, 0.3);
+        }
+        .portfolio-item img {
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact form label {
+            text-align: left;
+            color: #64ffda;
+        }
+        .contact form input,
+        .contact form textarea {
+            padding: 15px;
+            border: 2px solid #64ffda;
+            border-radius: 10px;
+            background: rgba(30, 30, 30, 0.8);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .contact form input:focus,
+        .contact form textarea:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+        .contact form button {
+            padding: 15px 30px;
+            border: none;
+            background: #64ffda;
+            color: #121212;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .contact form button:hover {
+            background: #121212;
+            color: #64ffda;
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.8);
+        }
+        .contact-info {
+            margin-top: 40px;
+        }
+        .contact-info a {
+            color: #64ffda;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .contact-info a:hover {
+            color: #ccd6f6;
+        }
+        footer {
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .social-media a {
+            color: #64ffda;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+        .social-media a:hover {
+            color: #ccd6f6;
+            transform: translateY(-5px);
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            #typed-text { font-size: 1.5rem; }
+            .cert-item, .portfolio-item, .hobby-item, .post-item { width: 100%; }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        
+        .image-container {
+            width: 300px;
+            height: 300px;
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateY(0deg);
+            transition: transform .7s;
+            margin: 0 auto;
+        }
+        .image-container span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            transform: rotateY(calc(var(--i) * 90deg)) translateZ(400px);
+        }
+        .image-container span img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            aspect-ratio: 20/15;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+        .btn-container {
+            position: relative;
+            width: 80%;
+            margin: 20px auto;
+        }
+        .btn {
+            position: absolute;
+            bottom: -70px;
+            background-color: slateblue;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        .btn:hover {
+            filter: brightness(1.5);
+        }
+        .image-container span img:hover {
+            filter: none;
+        }
+        #prev {
+            left: 20%;
+        }
+        #next {
+            right: 20%;
+      }
+      
+      .about-me {
+    background-color: rgba(18, 18, 18, 0.8);
+    margin: 60px 0;
+    padding: 80px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(100, 255, 218, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(100, 255, 218, 0.3);
+}
+      .about-me-info {
+    flex: 1;
+    text-align: left;
+    padding-right: 40px;
+}
+
+.about-me-info p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #ccd6f6;
+    text-shadow: 0 0 5px rgba(204, 214, 246, 0.3);
+}
+
+.about-me-info p:first-child {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #64ffda;
+    margin-bottom: 30px;
+}
+      .about-me-image {
+    flex: 0 0 auto;
+    margin-left: 20px;
+    position: relative;
+}
+
+.about-me-image img {
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-me-image::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px solid #64ffda;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.about-me-image:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(100, 255, 218, 0.8);
+}
+      .about-me:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(100, 255, 218, 0.3);
+}
+
+        .project-link, .article-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #64ffda;
+            color: #121212;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .project-link:hover, .article-link:hover {
+            background-color: #121212;
+            color: #64ffda;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .project-link i, .article-link i {
+            margin-right: 8px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div id="content">
+        <h1 id="heading1">Hi, I'm Naresh</h1>
+        <h2 id="heading2">I'm Passionate </h2>
+        <div id="typed-text"></div>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/naresh-nagula/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://x.com/nagulanaresh50" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/_naresh_.108/" target="_blank"><i class="fab fa-instagram"></i></a>
+         
+          <a href="https://github.com/nareshsrinivas" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://codepen.io/Naresh-Nagula" target="_blank"><i class="fab fa-codepen"></i></a>
+            
+        </div>
+    </div>
+    <input type="color" id="color-picker" value="#64ffda">
+
+    <section id="about" class="about-me">
+       
+       <div class="about-me">
+    <div class="about-me-info">
+      
+        <p>Hello it's Me Naresh</p>
+        <p>I am a driven engineering student with a profound passion for crafting innovative solutions at the intersection of technology and human experience. My expertise spans Prompt Engineering, AI/ML development, and Frontend web development, where I excel in transforming complex ideas into intuitive interfaces. With a keen eye for design, I am adept at crafting visually compelling UI/UX experiences and distinctive brand identities.</p>
+        <p>My journey into the world of Large Language Models has ignited a passion for building intelligent systems that push the boundaries of human-computer interaction. Beyond the digital realm, I find solace and inspiration in the untamed beauty of wildlife through photography and exploration.</p>
+       
+    </div>
+    <div class="about-me-image">
+        <img src="https://i.ibb.co/tLq9BFV/DSC03671.jpg" width="300" height="300" alt="Naresh's Profile Picture">
+    </div>
+</div>
+
+    </section>
+    
+    <section id="certifications" class="certifications">
+        <h2>Certifications</h2>
+        <div class="image-container" id="cert-container">
+            <span style="--i: 1">
+                <img src="https://i.ibb.co/z2c1hky/Coursera-VMZJ7-SRPJD37-1.jpg" alt="Certification 1">
+            </span>
+            <span style="--i: 2">
+                <img src="https://i.ibb.co/52TsDdr/IMG-20240509-202418-1.jpg" alt="Certification 2">
+            </span>
+            <span style="--i: 3">
+                <img src="https://i.ibb.co/Tkdf8BY/hzmo-NKtzv-Az-Xs-Eqx8-Accenture-North-America-th-LZMe-Srdodo-Rew5-N-1713200049430-completion-certifi.jpg" alt="Certification 3">  
+            </span>
+            <span style="--i: 4">
+                <img src="https://i.ibb.co/1ZxD2KY/Certificate-Of-Completion-Career-Essentials-in-Generative-AI-by-Microsoft-and-Linked-In-1.jpg" alt="Certification 4">
+            </span>
+        </div>
+        <div class="btn-container">
+            <button class="btn" id="cert-prev"><i class="fa-solid fa-rotate-left"></i></button>
+            <button class="btn" id="cert-next"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2>My Projects</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="project1.jpg" width="180" height="180"  alt="Project 1"> 
+                <div class="portfolio-info">
+                    <h3>Project 1 Title</h3>
+                    <a href="https://www.example.com" target="_blank" class="project-link">
+                        <i class="fas fa-external-link-alt"></i> Project 1
+                    </a>
+                     
+                    <p>Project 1 Description</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+               <img src="project2.jpg" width="180" height="180" alt="Project 2">
+                <div class="portfolio-info">
+                    <h3>Project 2 Title</h3>
+                    <a href="https://www.example.com" target="_blank" class="project-link">
+                        <i class="fas fa-external-link-alt"></i> Project 2
+                    </a>
+                    <p>Project 2 Description</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="project3.jpg" width="180" height="180"  alt="Project 3">
+                <div class="portfolio-info">
+                    <h3>Project 3 Title</h3>
+                    <a href="https://www.example.com" target="_blank" class="project-link">
+                        <i class="fas fa-external-link-alt"></i> Project 3
+                    </a>
+                    <p>Project 3 Description</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="project3.jpg" width="180" height="180"  alt="Project 3">
+                <div class="portfolio-info">
+                    <h3>Project 4 Title</h3>
+                    <a href="https://www.example.com" target="_blank" class="project-link">
+                        <i class="fas fa-external-link-alt"></i> Project 4
+                    </a>
+                    <p>Project 4 Description</p>
+                </div>
+        </div>
+    </section>
+  
+  <section id="hobbies" class="hobbies">
+        <h2>Hobbies & Interests</h2>
+        <div class="image-container" id="hobby-container">
+            <span style="--i: 1">
+                <img src="https://i.ibb.co/tLq9BFV/DSC03671.jpg" alt="Hobby 1">
+            </span>
+            <span style="--i: 2">
+                <img src="https://images.unsplash.com/photo-1552168324-d612d77725e3?crop=entropy&cs=srg<span style="--i: 2>
+                <img src="https://images.unsplash.com/photo-1552168324-d612d77725e3?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3MTQ5NTU1ODB8&ixlib=rb-4.0.3&q=85" alt="Hobby 2">
+            </span>
+            <span style="--i: 3">
+                <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3MTQ5NTU3MTJ8&ixlib=rb-4.0.3&q=85" alt="Hobby 3">  
+            </span>
+            <span style="--i: 4">
+                <img src="https://images.unsplash.com/photo-1571450669798-fcb4c543f6a4?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3MTQ5NTU4Njl8&ixlib=rb-4.0.3&q=85" alt="Hobby 4">
+            </span>
+        </div>
+        <div class="btn-container">
+            <button class="btn" id="hobby-prev"><i class="fa-solid fa-rotate-left"></i></button>
+            <button class="btn" id="hobby-next"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+    </section>
+    
+    <section id="blog" class="blog">
+        <h2>Articles & Insights</h2>
+        <div class="blog-posts">
+            <div class="post-item">
+                <h3>Article Title 1</h3>
+                <p>Brief description of the article...</p>
+                <a href="https://www.example.com" target="_blank" class="article-link">
+                    <i class="fas fa-book-open"></i> Article 1
+                </a>
+            </div>
+            <div class="post-item">
+                <h3>Article Title 2</h3>
+                <p>Brief description of the article...</p>
+                <a href="https://www.example.com" target="_blank" class="article-link">
+                    <i class="fas fa-book-open"></i> Article 2
+                </a>
+            </div>
+            <div class="post-item">
+                <h3>Article Title 3</h3>
+                <p>Brief description of the article...</p>
+                <a href="https://www.example.com" target="_blank" class="article-link">
+                    <i class="fas fa-book-open"></i> Article 3
+                </a>
+            </div>
+            <div class="post-item">
+                <h3>Article Title18</h3>
+                <p>Brief description of the article...</p>
+                <a href="https://www.example.com" target="_blank" class="article-link">
+                    <i class="fas fa-book-open"></i> Article 4
+                </a>
+            </div>
+        </div>
+  </section>
+    
+   
+    
+    <section id="contact" class="contact">
+        <h2>Get in Touch</h2>
+        <form>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="contact-info">
+            <p>Email : nagulanaresh50@gmail.com</p>
+            <p>Contact N0: +91 7058580181</p>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="social-media">
+            <a href="https://x.com/nagulanaresh50" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.freelancer.in/u/nareshnagula50" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.linkedin.com/in/naresh-nagula/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/nareshsrinivas" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <p>&copy; 2024 Naresh Nagula. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+        // Three.js setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 3000;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 5;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.005,
+            color: 0x64ffda,
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Create 3D animated dodecahedron with solid faces and edges
+        const dodecahedronGeometry = new THREE.DodecahedronGeometry(1, 0);
+        const dodecahedronMaterial = new THREE.MeshPhongMaterial({
+            color: 0x64ffda,
+            shininess: 100,
+            transparent: true,
+            opacity: 0.7,
+        });
+        const dodecahedronMesh = new THREE.Mesh(dodecahedronGeometry, dodecahedronMaterial);
+        scene.add(dodecahedronMesh);
+
+        const edges = new THREE.EdgesGeometry(dodecahedronGeometry);
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x000000, linewidth: 2 });
+        const edgesMesh = new THREE.LineSegments(edges, lineMaterial);
+        dodecahedronMesh.add(edgesMesh);
+
+        // Add lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0x64ffda, 1);
+        pointLight.position.set(2, 3, 4);
+        scene.add(pointLight);
+
+        camera.position.z = 2;
+
+        // Color palette for the polyhedron
+        const colorPalette = [0xef476f, 0xffd166, 0x06d6a0, 0x118ab2, 0x073b4c];
+        let currentColorIndex = 0;
+        let colorTransitionProgress = 0;
+
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.x += 0.0005;
+            particlesMesh.rotation.y += 0.0005;
+
+            dodecahedronMesh.rotation.x += 0.01;
+            dodecahedronMesh.rotation.y += 0.01;
+
+            // Color transition effect
+            colorTransitionProgress += 0.005;
+            if (colorTransitionProgress >= 1) {
+                colorTransitionProgress = 0;
+                currentColorIndex = (currentColorIndex + 1) % colorPalette.length;
+            }
+
+            const currentColor = new THREE.Color(colorPalette[currentColorIndex]);
+            const nextColor = new THREE.Color(colorPalette[(currentColorIndex + 1) % colorPalette.length]);
+            const interpolatedColor = currentColor.lerp(nextColor, colorTransitionProgress);
+
+            dodecahedronMaterial.color.set(interpolatedColor);
+            pointLight.color.set(interpolatedColor);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive design
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        window.addEventListener('resize', onWindowResize);
+
+        // Typed.js initialization
+        const greetingsColors = ['#ccd6f6', '#3a86ff', '#fb5607'];
+        const passionColors = ['#64ffda', '#ffbe0b', '#ffcad4'];
+        let currentGreetingsColorIndex = 0;
+        let currentPassionColorIndex = 0;
+
+        const typed = new Typed('#typed-text', {
+            strings: [
+                'Prompt Engineer',
+                'AI/ML developer',
+                'Frontend web developer',
+                'UI/UX Designer',
+                'Logo Designer',
+                'Wild Life Photographer '
+            ],
+            typeSpeed: 50,
+            backSpeed: 25,
+            backDelay: 2000,
+            startDelay: 1000,
+            loop: true,
+            preStringTyped: function(arrayPos, self) {
+                const greetingsElements = ['#heading1', '#heading2'];
+                const passionElements = ['#typed-text'];
+
+                if (arrayPos < greetingsElements.length) {
+                    greetingsElements.forEach(el => {
+                        const element = document.querySelector(el);
+                        element.style.color = greetingsColors[currentGreetingsColorIndex];
+                        element.style.textShadow = `0 0 10px ${greetingsColors[currentGreetingsColorIndex]}80`;
+                    });
+                    currentGreetingsColorIndex = (currentGreetingsColorIndex + 1) % greetingsColors.length;
+                } else {
+                    passionElements.forEach(el => {
+                        const element = document.querySelector(el);
+                        element.style.color = passionColors[currentPassionColorIndex];
+                        element.style.textShadow = `0 0 10px ${passionColors[currentPassionColorIndex]}80`;
+                    });
+                    currentPassionColorIndex = (currentPassionColorIndex + 1) % passionColors.length;
+                }
+            }
+        });
+
+        // 3D effect for headings and social links
+        const elements = [document.querySelector('h1'), document.querySelector('h2'), ...document.querySelectorAll('.social-links a')];
+
+        document.addEventListener('mousemove', (event) => {
+            const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            elements.forEach(el => {
+                el.style.transform = `translate3d(${mouseX * 20}px, ${mouseY * 20}px, 0) rotateX(${mouseY * 10}deg) rotateY(${mouseX * 10}deg)`;
+            });
+
+            particlesMesh.rotation.x = mouseY * 0.2;
+            particlesMesh.rotation.y = mouseX * 0.2;
+
+            dodecahedronMesh.rotation.x = mouseY * 0.5;
+            dodecahedronMesh.rotation.y = mouseX * 0.5;
+        });
+
+        // Color picker for dodecahedron
+        const colorPicker = document.getElementById('color-picker');
+        colorPicker.addEventListener('input', function () {
+            dodecahedronMaterial.color.setStyle(this.value);
+            pointLight.color.setStyle(this.value);
+        });
+
+        // Rotating image gallery for certifications
+        const certContainerEl = document.querySelector("#cert-container");
+        const certPrevEl = document.getElementById("cert-prev");
+        const certNextEl = document.getElementById("cert-next");
+        let certX = 0;
+        let certTimer;
+
+        certPrevEl.addEventListener("click", () => {
+            certX += 90;
+            clearTimeout(certTimer);
+            updateCertGallery();
+        });
+
+        certNextEl.addEventListener("click", () => {
+            certX -= 90;
+            clearTimeout(certTimer);
+            updateCertGallery();
+        });
+
+        function updateCertGallery() {
+            certContainerEl.style.transform = `perspective(1000px) rotateY(${certX}deg)`;
+            certTimer = setTimeout(() => {
+                certX -= 90;
+                updateCertGallery();
+            }, 3000);
+        }
+
+        updateCertGallery();
+
+        // Rotating image gallery for hobbies
+        const hobbyContainerEl = document.querySelector("#hobby-container");
+        const hobbyPrevEl = document.getElementById("hobby-prev");
+        const hobbyNextEl = document.getElementById("hobby-next");
+        let hobbyX = 0;
+        let hobbyTimer;
+
+        hobbyPrevEl.addEventListener("click", () => {
+            hobbyX += 90;
+            clearTimeout(hobbyTimer);
+            updateHobbyGallery();
+        });
+
+        hobbyNextEl.addEventListener("click", () => {
+            hobbyX -= 90;
+            clearTimeout(hobbyTimer);
+            updateHobbyGallery();
+        });
+
+        function updateHobbyGallery() {
+            hobbyContainerEl.style.transform = `perspective(1000px) rotateY(${hobbyX}deg)`;
+            hobbyTimer = setTimeout(() => {
+                hobbyX -= 90;
+                updateHobbyGallery();
+            }, 3000);
+        }
+
+        updateHobbyGallery();
+
+        // Fade-in effect
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -100px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('appear');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+
+    <!-- ... (remaining content and scripts remain unchanged) ... -->
+
+</body>
+</html>

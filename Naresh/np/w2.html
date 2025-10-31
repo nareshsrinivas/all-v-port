@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .grid>div {
+            grid-row: var(--r);
+            grid-column: var(--c);
+        }
+        
+        .o-ui-arrow {
+            transform: rotate(90deg);
+        }
+        
+        .o-ui-arrow path {
+            stroke: rgb(6, 233, 89);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="w-full bg-zinc-900">
+    <div class="workrow">
+        <svg class="o-ui-arrow" width="80" height="80" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">            
+            <path d="M3.10162 3.10156L62.9999 62.9999" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M63 1.00001L63 63L0.999989 63" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+    </div>
+       <div class="grid grid-cols-8 grid-rows-20 gap-2 overflow-hidden">
+       <div class="elem col-span-1 row-span-1" style="--r: 1; --c:3;"><img src="https://plus.unsplash.com/premium_photo-1682125196952-a37ba95ee650?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw2fHx8ZW58MHx8fHx8" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 1; --c:7;"><img src="https://images.unsplash.com/photo-1726766406089-0308c800b6b2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxNnx8fGVufDB8fHx8fA%3D%3D" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 2; --c:2;"><img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bW9kZWx8ZW58MHx8MHx8fDA%3D" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 2; --c:6;"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bW9kZWx8ZW58MHx8MHx8fDA%3D" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 3; --c:4;"><img src="https://plus.unsplash.com/premium_photo-1669704098750-7cd22c35422b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bW9kZWx8ZW58MHx8MHx8fDA%3D" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 3; --c:8;"><img src="https://plus.unsplash.com/premium_photo-1682095757120-c9abb908ed60?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8bW9kZWx8ZW58MHx8MHx8fDA%3D" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 4; --c:1;"><img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bW9kZWx8ZW58MHx8MHx8fDA%3D" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 4; --c:4;"><img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 5; --c:2;"><img src="https://images.unsplash.com/photo-1469460340997-2f854421e72f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 5; --c:6;"><img src="https://images.unsplash.com/photo-1517498327491-f903e1e281cd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 6; --c:3;"><img src="https://plus.unsplash.com/premium_photo-1673757121102-0ca51260861f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 6; --c:7;"><img src="https://images.unsplash.com/photo-1521577352947-9bb58764b69a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 7; --c:5;"><img src="https://images.unsplash.com/photo-1462804993656-fac4ff489837?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 7; --c:8;"><img src="https://images.unsplash.com/photo-1440589473619-3cde28941638?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 8; --c:1;"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 8; --c:4;"><img src="https://images.unsplash.com/photo-1514315384763-ba401779410f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 9; --c:2;"><img src="https://images.unsplash.com/photo-1541216970279-affbfdd55aa8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 9; --c:6;"><img src="https://images.unsplash.com/photo-1465145782865-09532f760e6b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjh8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 10;--c:3;"><img src="https://images.unsplash.com/photo-1456885284447-7dd4bb8720bf?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjR8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+        <div class="elem col-span-1 row-span-1" style="--r: 10;--c:7;"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDJ8fG1vZGVsfGVufDB8fDB8fHww" alt="image"></div>
+       </div>
+
+       <div class="fixed top-0 left-0 w-full h-full flex flex-col items-center justify-center text-white">
+        <h1 class="text-6xl mb-4">TO See Work</h1>
+        <h2 class="text-4xl">Click on</h2>
+       </div>
+
+       <div 
+       class="w-full h-screen bg-[#D1D1D1] flex items-center justify-center mx-auto py-96 relative z-[999] text-center">
+    <p class="text-5xl w-3/4 leading-[4.2rem] text-black font-regular text-left">
+        Discover a curated collection of AI projects showcasing my expertise in 
+        <br>[list of relevant AI technologies, e.g., deep learning, natural language processing, computer vision].
+        <br> Each project demonstrates my ability to leverage advanced AI techniques to solve complex problems and deliver impactful solutions. Explore my portfolio 
+    </p>
+    </div>
+    </div>
+    
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="w2.js"></script>
+</body>
+</html>

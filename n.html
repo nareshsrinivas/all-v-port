@@ -1,0 +1,504 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naresh Nagula - AI/DS Student</title>
+    <link rel="stylesheet" href="n.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body>
+    <header>
+        <div class="header-content">
+                <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            
+            font-family: 'Arial', sans-serif;
+            background-color: #;
+            color: # ;
+        }
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        #content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 100px 20px;
+            perspective: 1000px;
+        }
+        h1, h2 {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(204, 214, 246, 0.7);
+        }
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #;
+        }
+        #typed-text {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            min-height: 3em;
+            color: #64ffda;
+            text-shadow: 0 0 5px rgba(100, 255, 218, 0.5);
+        }
+        .social-links {
+            margin-top: 40px;
+            perspective: 1000px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 20px;
+            font-size: 40px;
+            color: #ccd6f6;
+            text-decoration: none;
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+        .social-links a:hover {
+            color: #64ffda;
+            transform: translateZ(50px) rotateY(15deg) scale(1.2);
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.8);
+        }
+        #color-picker {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div id="content">
+        <h1 id="heading1">Hi, I'm Naresh</h1>
+        <h2 id="heading2">I'm Passionate about</h2>
+        <div id="typed-text"></div>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/naresh-nagula/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/_naresh_.108/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://codepen.io/Naresh-Nagula" target="_blank"><i class="fab fa-codepen"></i></a>
+            <a href="https://github.com/nareshsrinivas" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+    <input type="color" id="color-picker" value="#64ffda">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+        // Three.js setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Create particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 3000; // Reduced particle count
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 5;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.005,
+            color: 0x64ffda,
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Create 3D animated dodecahedron with solid faces and edges
+        const dodecahedronGeometry = new THREE.DodecahedronGeometry(1, 0);
+        const dodecahedronMaterial = new THREE.MeshPhongMaterial({
+            color: 0x64ffda,
+            shininess: 100,
+            transparent: true,
+            opacity: 0.7,
+        });
+        const dodecahedronMesh = new THREE.Mesh(dodecahedronGeometry, dodecahedronMaterial);
+        scene.add(dodecahedronMesh);
+
+        const edges = new THREE.EdgesGeometry(dodecahedronGeometry);
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x000000, linewidth: 2 });
+        const edgesMesh = new THREE.LineSegments(edges, lineMaterial);
+        dodecahedronMesh.add(edgesMesh);
+
+        // Add lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0x64ffda, 1);
+        pointLight.position.set(2, 3, 4);
+        scene.add(pointLight);
+
+        camera.position.z = 2;
+
+        // Color palette for the polyhedron
+        const colorPalette = [0xef476f, 0xffd166, 0x06d6a0, 0x118ab2, 0x073b4c];
+        let currentColorIndex = 0;
+        let colorTransitionProgress = 0;
+
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.x += 0.0005;
+            particlesMesh.rotation.y += 0.0005;
+
+            dodecahedronMesh.rotation.x += 0.01;
+            dodecahedronMesh.rotation.y += 0.01;
+
+            // Color transition effect
+            colorTransitionProgress += 0.005;
+            if (colorTransitionProgress >= 1) {
+                colorTransitionProgress = 0;
+                currentColorIndex = (currentColorIndex + 1) % colorPalette.length;
+            }
+
+            const currentColor = new THREE.Color(colorPalette[currentColorIndex]);
+            const nextColor = new THREE.Color(colorPalette[(currentColorIndex + 1) % colorPalette.length]);
+            const interpolatedColor = currentColor.lerp(nextColor, colorTransitionProgress);
+
+            dodecahedronMaterial.color.set(interpolatedColor);
+            pointLight.color.set(interpolatedColor);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive design
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        window.addEventListener('resize', onWindowResize);
+
+        // Typed.js initialization
+        const greetingsColors = ['#ccd6f6', '#3a86ff', '#fb5607'];
+        const passionColors = ['#64ffda', '#ffbe0b', '#ffcad4'];
+        let currentGreetingsColorIndex = 0;
+        let currentPassionColorIndex = 0;
+
+        const typed = new Typed('#typed-text', {
+            strings: [
+                'Promt Engineer',
+                'AI Developer',
+                'Quantum Computing  ',
+                'Fronted Web Developer',
+                'Machine Learning and Deep Learning',
+                'Wildlife Photography',
+            ],
+            typeSpeed: 50,
+            backSpeed: 25,
+            backDelay: 2000,
+            startDelay: 1000,
+            loop: true,
+            preStringTyped: function(arrayPos, self) {
+                const greetingsElements = ['#heading1', '#heading2'];
+                const passionElements = ['#typed-text'];
+
+                if (arrayPos < greetingsElements.length) {
+                    greetingsElements.forEach(el => {
+                        const element = document.querySelector(el);
+                        element.style.color = greetingsColors[currentGreetingsColorIndex];
+                        element.style.textShadow = `0 0 10px ${greetingsColors[currentGreetingsColorIndex]}80`;
+                    });
+                    currentGreetingsColorIndex = (currentGreetingsColorIndex + 1) % greetingsColors.length;
+                } else {
+                    passionElements.forEach(el => {
+                        const element = document.querySelector(el);
+                        element.style.color = passionColors[currentPassionColorIndex];
+                        element.style.textShadow = `0 0 10px ${passionColors[currentPassionColorIndex]}80`;
+                    });
+                    currentPassionColorIndex = (currentPassionColorIndex + 1) % passionColors.length;
+                }
+            }
+        });
+
+        // 3D effect for headings and social links
+        const elements = [document.querySelector('h1'), document.querySelector('h2'), ...document.querySelectorAll('.social-links a')];
+
+        document.addEventListener('mousemove', (event) => {
+            const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            elements.forEach(el => {
+                el.style.transform = `translate3d(${mouseX * 20}px, ${mouseY * 20}px, 0) rotateX(${mouseY * 10}deg) rotateY(${mouseX * 10}deg)`;
+            });
+
+            particlesMesh.rotation.x = mouseY * 0.2;
+            particlesMesh.rotation.y = mouseX * 0.2;
+
+            dodecahedronMesh.rotation.x = mouseY * 0.5;
+            dodecahedronMesh.rotation.y = mouseX * 0.5;
+        });
+
+        // Color picker for dodecahedron
+        const colorPicker = document.getElementById('color-picker');
+        colorPicker.addEventListener('input', function () {
+            dodecahedronMaterial.color.setStyle(this.value);
+            pointLight.color.setStyle(this.value);
+        });
+    </script>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container">
+           <div class="profile-img">
+                    <img src="https://i.ibb.co/P6zgZ3G/a-striking-and-modern-logo-design-for-the-portfoli-hx87-B8me-TLCzzg-W-29t-wg-JQuha-WPz-Qx-L49z-HVXs.jpg" alt="Profile Picture" width="150" height="150" loading="lazy">
+            <div class="profile-info">
+                <p>Hi, I'm Naresh Nagula, a passionate student of Artificial Intelligence and Data Science. My journey in the world of AI has been driven by my enthusiasm for machine learning, deep learning, and prompt engineering. I'm dedicated to leveraging technology to solve real-world problems and create innovative solutions.</p>
+                <div class="contact-info">
+                    <a href="#" target="Message"><i class="fas fa-envelope"></i></a>
+                    &nbsp;&nbsp;
+                    <a href="https://www.linkedin.com/in/naresh-nagula/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    &nbsp;&nbsp;
+                    <a href="nagullanaresh50@gmail.com" target="_blank"><i class="fas fa-at"></i></a>
+                    &nbsp;&nbsp;
+                    <a href="https://www.instagram.com/_naresh_.108/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    &nbsp;&nbsp;
+                    <a href="https://x.com/nagulanaresh50" target="_blank"><i class="fab fa-twitter"></i></a>
+                    &nbsp;&nbsp;
+                    <a href="https://github.com/nareshsrinivas" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2>AI Projects and Research</h2>
+            <div class="projects">
+                <div class="project card">
+                    <h3>AI-based Predictive Model for Healthcare</h3>
+                    <p>Developed a model to predict patient outcomes using machine learning techniques.</p>
+                    <a href="https://github.com/nareshnagula/healthcare-model" target="_blank">View Project</a>
+                </div>
+                <div class="project card">
+                    <h3>Deep Learning Algorithm for Image Recognition</h3>
+                    <p>Created a deep learning algorithm to improve image recognition accuracy.</p>
+                    <a href="https://github.com/nareshnagula/image-recognition" target="_blank">View Project</a>
+                </div>
+                <div class="project card">
+                    <h3>Chatbot Development using Prompt Engineering</h3>
+                    <p>Built an advanced chatbot using prompt engineering techniques.</p>
+                    <a href="https://github.com/nareshnagula/chatbot" target="_blank">View Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills">
+                <div class="skill">
+                    <h3>Python</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #4CAF50 90%, #E0E0E0 90%);">
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>R</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #2196F3 75%, #E0E0E0 75%);">
+                        <span class="skill-percentage">75%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>Java</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #FFC107 70%, #E0E0E0 70%);">
+                        <span class="skill-percentage">70%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>TensorFlow</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #FF5722 85%, #E0E0E0 85%);">
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>PyTorch</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #9C27B0 80%, #E0E0E0 80%);">
+                        <span class="skill-percentage">80%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>Scikit-Learn</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #3F51B5 80%, #E0E0E0 80%);">
+                        <span class="skill-percentage">80%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>AI</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #009688 85%, #E0E0E0 85%);">
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>Machine Learning</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #E91E63 90%, #E0E0E0 90%);">
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>Deep Learning</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #795548 80%, #E0E0E0 80%);">
+                        <span class="skill-percentage">80%</span>
+                    </div>
+                </div>
+                <div class="skill">
+                    <h3>Prompt Engineering</h3>
+                    <div class="skill-bar" style="background: linear-gradient(to right, #607D8B 90%, #E0E0E0 90%);">
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="experience">
+                <div class="job card">
+                    <h3>AI Research Intern at Tech Innovators Inc.</h3>
+                    <p>Worked on developing machine learning models to enhance data processing.</p>
+                </div>
+                <div class="job card">
+                    <h3>Machine Learning Intern at Data Wizards Co.</h3>
+                    <p>Assisted in creating deep learning algorithms for image classification tasks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section">
+        <div class="container">
+            <h2>Academic Background</h2>
+            <div class="education">
+                <div class="degree card">
+                    <h3>B.E. in Artificial Intelligence & Data Science</h3>
+                    <p>Savitribai Phule Pune University</p>
+                    <p>AI,ML,DL,Promt Engineering Learner & AI-Quantum Computing Tech Enthusiast</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="container">
+            <h2>Certifications</h2>
+            <div class="certifications-container">
+                <div class="certification">
+                    <img src="https://i.ibb.co/7Wkj09n/Coursera-VMZJ7-SRPJD37-1.jpg"  alt="Google Data analytics Specialization">
+                    <h3>Google Data Analytics Speciallization </h3>
+                    <p>Coursera & Google</p>
+                </div>
+                <div class="certification">
+                    <img src="https://i.ibb.co/Kmw2HxX/IMG-20240509-202418-1.jpg" alt="Promt Engineering certification">
+                    <h3>Promt Engineering Specialization</h3>
+                    <p>IBM & Cognitiveclass.AI</p>
+                </div>
+                <div class="certification">
+                    <img src="https://i.ibb.co/qybfWP9/Certificate-Of-Completion-Career-Essentials-in-Generative-AI-by-Microsoft-and-Linked-In-1.jpg" alt="Generative AI Certification">
+                    <h3>Generative AI Speciallization</h3>
+                    <p>Microsoft & Linkedin</p>
+                </div>
+                <div class="certification">
+                    <img src="https://i.ibb.co/n7cPHCR/hzmo-NKtzv-Az-Xs-Eqx8-Accenture-North-America-th-LZMe-Srdodo-Rew5-N-1713200049430-completion-certifi.jpg" alt="Data Analytics and Visuallization Job Simulation">
+                    <h3>Data Analytics & Visuallization</h3>
+                    <p>Accenture & Forage</p>
+                </div>
+                <div class="certification">
+                    <img src="https://i.ibb.co/zmxBnNM/293-1.png" alt="Microsoft Azure Fundamentals Challenge">
+                    <h3>Microsoft Azure Fundamentals Challenge</h3>
+                    <p>Microsoft</p>
+                </div>
+                <div class="certification">
+                    <img src="https://i.ibb.co/KK38qz2/DOC-20240129-WA0000-1.jpg" alt="Cybersecurity Analyst">
+                    <h3>Cybersecurity Analyst</h3>
+                    <p>TATA & Forage</p>
+                </div>
+                <div class="certification">
+                    <img src="https://i.ibb.co/Lkk3hCZ/1-ee7bf119-91fa-4d3a-b209-33b9e216f021-1-1.jpg" alt="Computer Vision 101">
+                    <h3>Computer Vision 101 Speciallization</h3>
+                    <p>Infosys | Springboard</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="blog" class="section">
+            <div class="container">
+                <h2>Insights & Articles</h2>
+                <div class="articles">
+                    <div class="article card">
+                        <h3>The Future of AI in Quantum Computing</h3>
+                        <p>Exploring the potential of AI to revolutionize Quantum world.</p>
+                        <a href="https://www.blogger.com/blog-post-edit.g?blogID=1234567890123456789&postID=1234567890123456789" target="_blank" class="read-more-3d"><span class="read-more-icon">▶</span>Read More</a>
+                    </div>
+                    <div class="article card">
+                        <h3>Understanding Deep Learning: A Beginner's Guide</h3>
+                        <p>An introductory guide to the basics of deep learning.</p>
+                        <a href="https://www.blogger.com/blog-post-edit.g?blogID=2345678901234567890&postID=2345678901234567890" target="_blank" class="read-more-3d"><span class="read-more-icon">▶</span>Read More</a>
+                    </div>
+                    <div class="article card">
+                        <h3>Prompt Engineering: Tips and Tricks</h3>
+                        <p>Effective techniques for prompt engineering in AI development.</p>
+                        <a href="https://www.blogger.com/blog-post-edit.g?blogID=3456789012345678901&postID=3456789012345678901" target="_blank" class="read-more-3d"><span class="read-more-icon">▶</span>Read More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2>Contact Me</h2>
+                <form id="contact-form">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Naresh Nagula. All Rights Reserved.</p>
+        <div class="footer-links">
+            <a href="#privacy-policy">Privacy Policy</a>
+            <a href="#terms-of-service">Terms of Service</a>
+            <a href="#sitemap">Sitemap</a>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="n.js"></script>
+</body>
+</html>

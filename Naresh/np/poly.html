@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ... (head content remains unchanged) ... -->
+</head>
+<body>
+    <!-- ... (body content remains unchanged) ... -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+        // ... (Three.js setup and particles creation remain unchanged) ...
+
+        // Create dodecahedron with image textures
+        const dodecahedronGeometry = new THREE.DodecahedronGeometry(1, 0);
+        const imageUrls = [
+        'Ironman HD Wallpaper 4k.jpeg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'shttps://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg',
+        'https://i.pinimg.com/236x/e5/de/fa/e5defa8fb3b3242decf6669aa24ea128.jpg'
+    ];
+
+        const textureLoader = new THREE.TextureLoader();
+        const materials = imageUrls.map(url => {
+            const texture = textureLoader.load(url);
+            texture.minFilter = THREE.LinearFilter;
+            texture.magFilter = THREE.LinearFilter;
+            return new THREE.MeshBasicMaterial({ 
+                map: texture, 
+                side: THREE.DoubleSide 
+            });
+        });
+
+        // Assign materials to faces
+        dodecahedronGeometry.clearGroups();
+        const faceCount = dodecahedronGeometry.attributes.position.count / 3;
+        for (let i = 0; i < faceCount; i++) {
+            dodecahedronGeometry.addGroup(i * 3, 3, i % materials.length);
+        }
+
+        const dodecahedronMesh = new THREE.Mesh(dodecahedronGeometry, materials);
+        scene.add(dodecahedronMesh);
+
+        // Set up UV coordinates for each face
+        const uvAttribute = dodecahedronGeometry.attributes.uv;
+        const positionAttribute = dodecahedronGeometry.attributes.position;
+
+        for (let i = 0; i < positionAttribute.count; i += 3) {
+            const uvs = [
+                new THREE.Vector2(0, 0),
+                new THREE.Vector2(1, 0),
+                new THREE.Vector2(0.5, 1)
+            ];
+            
+            for (let j = 0; j < 3; j++) {
+                uvAttribute.setXY(i + j, uvs[j].x, uvs[j].y);
+            }
+        }
+
+        uvAttribute.needsUpdate = true;
+
+        const edges = new THREE.EdgesGeometry(dodecahedronGeometry);
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x000000, linewidth: 2 });
+        const edgesMesh = new THREE.LineSegments(edges, lineMaterial);
+        dodecahedronMesh.add(edgesMesh);
+
+        // ... (rest of the script, including lights, animation, and event listeners, remains unchanged) ... 
+
+    </script>
+</body>
+</html>
